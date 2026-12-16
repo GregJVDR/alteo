@@ -2,6 +2,7 @@
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tactile = matchMedia("(hover: none)"); // écran tactile : pas de survol possible
 const borne = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // Lance une action la première fois qu'un élément apparaît à l'écran
@@ -43,6 +44,12 @@ function dessinerRelief(t) {
 }
 
 function boucle(ms) {
+  // Au doigt, sans survol, le sommet se promène tout seul sur le relief
+  if (!survol && tactile.matches) {
+    const t = ms / 1000;
+    but.x = L * (0.5 + 0.3 * Math.sin(t * 0.33));
+    but.y = H * (0.6 + 0.14 * Math.sin(t * 0.47 + 1));
+  }
   pos.x += (but.x - pos.x) * 0.07;
   pos.y += (but.y - pos.y) * 0.07;
   dessinerRelief(ms / 1000);
@@ -184,10 +191,13 @@ function montrerModele(annoncer) {
   }
 }
 $$("input[name=zone], input[name=besoin]").forEach((i) => i.addEventListener("change", () => montrerModele(true)));
+const resultat = $(".resultat");
 modeles.forEach((b) => b.addEventListener("click", () => {
   $(`input[name=zone][value=${b.dataset.zone}]`).checked = true;
   $(`input[name=besoin][value=${b.dataset.besoin}]`).checked = true;
   montrerModele(true);
+  // Sur mobile la liste est sous le résultat : on remonte le montrer s'il est hors de l'écran
+  if (resultat.getBoundingClientRect().top < 0) resultat.scrollIntoView({ behavior: calme ? "auto" : "smooth", block: "start" });
 }));
 montrerModele(false);
 
