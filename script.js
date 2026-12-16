@@ -216,7 +216,8 @@ function majCommande() {
     "Aucun paiement n’est demandé sur le site : j’attends votre réponse pour finaliser la commande.", "",
     "Merci,",
   ].join("\r\n");
-  commander.href = `mailto:${CONTACT}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+  commander.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT)}&su=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+  $("#commander-mail").href = `mailto:${CONTACT}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
 }
 apresColoris = majCommande;
 $$("input[name=zone], input[name=besoin]").forEach((i) => i.addEventListener("change", () => montrerModele(true)));
