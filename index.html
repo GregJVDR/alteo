@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altéo Strate</title>
+<meta name="description" content="Altéo Strate, des smartphones fiables et durables, au juste prix. Garantis 5 ans.">
+<link rel="icon" href="images/graphite.png">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="bande entete">
+  <a href="#accueil" class="logo"><img src="images/logo.png" alt="Altéo, accueil" width="800" height="141"></a>
+  <nav aria-label="Navigation principale">
+    <a href="#coloris">Coloris</a>
+    <a href="#gamme">Gamme</a>
+    <a href="#marque">La marque</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="bande hero-texte">
+      <h1><span class="ligne"><span>Taillé pour</span></span> <span class="ligne"><span>le terrain.</span></span></h1>
+      <p>Altéo Strate, des smartphones fiables et durables, au juste prix.</p>
+      <a class="lien" href="#gamme">Trouver mon Strate</a>
+    </div>
+    <div class="relief" id="relief">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hero-entree"><img id="hero-image" src="images/strate.png" width="691" height="745" alt="Altéo Strate coloris Graphite, vu de face et de dos"></div>
+    </div>
+  </section>
+
+  <section class="garantie" id="garantie">
+    <div class="bande">
+      <h2>Garanti 5&nbsp;ans, quel que soit le modèle.</h2>
+      <p>Garantie commerciale, en plus des garanties légales. <a href="mentions-legales.html#garanties">Voir les garanties</a></p>
+    </div>
+    <svg id="couches" role="img" aria-label="Cinq couches empilées, une par année de garantie"></svg>
+  </section>
+
+  <section class="bande coloris" id="coloris" data-c="graphite">
+    <div class="choix">
+      <h2 id="titre-coloris">Choisissez votre couleur</h2>
+      <div role="radiogroup" aria-labelledby="titre-coloris">
+        <label><input type="radio" name="coloris" value="graphite" checked><span>Graphite</span></label>
+        <label><input type="radio" name="coloris" value="bleu-abyssal"><span>Bleu Abyssal</span></label>
+        <label><input type="radio" name="coloris" value="vert-foret"><span>Vert Forêt</span></label>
+        <label><input type="radio" name="coloris" value="sable-mineral"><span>Sable Minéral</span></label>
+        <label><input type="radio" name="coloris" value="blanc-glacier"><span>Blanc Glacier</span></label>
+        <label><input type="radio" name="coloris" value="cuivre-brule"><span>Cuivre Brûlé</span></label>
+      </div>
+    </div>
+    <div class="scene" id="scene">
+      <img src="images/graphite.png" alt="Altéo Strate Graphite" draggable="false">
+      <img src="images/bleu-abyssal.png" alt="Altéo Strate Bleu Abyssal" draggable="false">
+      <img src="images/vert-foret.png" alt="Altéo Strate Vert Forêt" draggable="false">
+      <img src="images/sable-mineral.png" alt="Altéo Strate Sable Minéral" draggable="false">
+      <img src="images/blanc-glacier.png" alt="Altéo Strate Blanc Glacier" draggable="false">
+      <img src="images/cuivre-brule.png" alt="Altéo Strate Cuivre Brûlé" draggable="false">
+    </div>
+  </section>
+
+  <section class="bande gamme" id="gamme">
+    <div class="trouver">
+      <h2>Quel Strate pour vous&nbsp;?</h2>
+      <fieldset>
+        <legend>J’habite en</legend>
+        <label><input type="radio" name="zone" value="europe" checked><span>Europe</span></label>
+        <label><input type="radio" name="zone" value="asie"><span>Asie</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Je veux un téléphone</legend>
+        <label><input type="radio" name="besoin" value="quotidien" checked><span>pour tous les jours</span></label>
+        <label><input type="radio" name="besoin" value="performance"><span>performant</span></label>
+        <label><input type="radio" name="besoin" value="autonomie"><span>endurant</span></label>
+      </fieldset>
+      <div class="resultat">
+        <p class="nom" id="res-nom">Strate</p>
+        <p class="prix" aria-hidden="true"><span id="res-prix">289</span>&nbsp;€</p>
+        <p class="taxe" id="res-taxe">TTC, dont 48,17&nbsp;€ de TVA (20&nbsp;%, France)</p>
+        <p id="res-texte">Pour le grand public, un bon compromis entre performance et autonomie.</p>
+        <p class="invisible" id="annonce" aria-live="polite"></p>
+        <dl class="indices">
+          <div><dt>Performance</dt><dd class="barre" aria-hidden="true"><i id="barre-perf" style="transform:scaleX(.45)"></i></dd><dd id="res-perf">135</dd></div>
+          <div><dt>Autonomie</dt><dd class="barre" aria-hidden="true"><i id="barre-auto" style="transform:scaleX(.7333)"></i></dd><dd id="res-auto">220</dd></div>
+        </dl>
+        <p class="note">Indices sans unité, sur une échelle de 0 à 300. <a href="mentions-legales.html#produits">Comparer les modèles</a></p>
+      </div>
+    </div>
+    <div class="liste">
+      <h3>Europe <small>Design Sport, prix TTC</small></h3>
+      <ul>
+        <li><button type="button" data-zone="europe" data-besoin="quotidien" data-prix="289" data-texte="Pour le grand public, un bon compromis entre performance et autonomie." data-perf="135" data-auto="220"><span>Strate</span><span>289&nbsp;€</span></button></li>
+        <li><button type="button" data-zone="europe" data-besoin="performance" data-prix="369" data-texte="Le haut de gamme axé sur la performance." data-perf="220" data-auto="215"><span>Strate X</span><span>369&nbsp;€</span></button></li>
+        <li><button type="button" data-zone="europe" data-besoin="autonomie" data-prix="379" data-texte="Autonomie et fiabilité, pour les professionnels." data-perf="170" data-auto="290"><span>Strate Pro</span><span>379&nbsp;€</span></button></li>
+      </ul>
+      <h3>Asie <small>Designs Classique et Avant-garde, prix indicatifs</small></h3>
+      <ul>
+        <li><button type="button" data-zone="asie" data-besoin="quotidien" data-prix="259" data-texte="L’entrée de gamme, pour son rapport qualité-prix." data-perf="135" data-auto="215"><span>Strate Lite Asia</span><span>259&nbsp;€</span></button></li>
+        <li><button type="button" data-zone="asie" data-besoin="performance" data-prix="499" data-texte="Le haut de gamme axé sur la performance." data-perf="220" data-auto="215"><span>Strate X Asia</span><span>499&nbsp;€</span></button></li>
+        <li><button type="button" data-zone="asie" data-besoin="autonomie" data-prix="499" data-texte="Autonomie et fiabilité, pour les professionnels." data-perf="170" data-auto="290"><span>Strate Asia</span><span>499&nbsp;€</span></button></li>
+      </ul>
+      <p class="note">TVA de 20&nbsp;% pour la France. En Asie, les taxes dépendent du pays. <a href="mentions-legales.html#prix">Détail des prix</a></p>
+    </div>
+  </section>
+
+  <section class="deballage" id="coffret">
+    <div class="bande">
+      <h2>Soulevez le couvercle</h2>
+      <button type="button" class="lien" id="ouvrir">Refermer le coffret</button>
+    </div>
+    <div class="table" id="table" role="img" aria-label="Coffret Altéo contenant le smartphone">
+      <div class="ombre"><div class="photo boite"></div></div>
+      <div class="ombre"><div class="photo couvercle" id="couvercle"></div></div>
+    </div>
+  </section>
+
+  <section class="bande marque" id="marque">
+    <svg id="sommet" viewBox="145 140 405 303" role="img" aria-label="Le A du logo Altéo, en forme de sommet">
+      <polygon class="versant-g" points="328,147 391,147 221,436 150,436"/>
+      <polygon class="versant-d" points="391,147 543,417 467,417 448,385 284,385 315,335 418,335 351,220"/>
+    </svg>
+    <div>
+      <h2>Une marque qui vise haut</h2>
+      <p>Altéo vient de l’italien «&nbsp;alto&nbsp;», qui signifie «&nbsp;haut&nbsp;». Le nom est court et se prononce facilement en Europe comme en Asie. Le A du logo dessine un sommet.</p>
+      <p>Strate, le nom que portent tous nos téléphones, évoque une gamme construite par niveaux, comme des couches superposées.</p>
+      <h3>Altéo en chiffres</h3>
+      <dl class="bilan">
+        <div><dt>17,1&nbsp;%</dt><dd>de marge nette, la plus élevée de notre marché</dd></div>
+        <div><dt>2,2&nbsp;Md€</dt><dd>de bénéfices cumulés</dd></div>
+        <div><dt>0&nbsp;€</dt><dd>d’emprunt</dd></div>
+      </dl>
+      <h3>L’équipe</h3>
+      <p>Florian Joyez, Mohamed Jirari et Grégoire Jury--Vermot des Roches dirigent Altéo.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="bande pied">
+  <div>
+    <p>© 2026 Altéo</p>
+    <p>Taillé pour le terrain.</p>
+    <p>Contact&nbsp;: <a href="mailto:contact.alteo@gmail.com">contact.alteo@gmail.com</a></p>
+    <p>Marque fictive, projet étudiant BUT R&amp;T, IUT Nord Franche-Comté.</p>
+  </div>
+  <nav class="liens-pied" aria-label="Bas de page">
+    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="mentions-legales.html#prix">Prix et TVA</a>
+    <a href="mentions-legales.html#garanties">Garanties</a>
+    <a href="mentions-legales.html#donnees">Données personnelles</a>
+    <a href="#accueil">Remonter au sommet</a>
+  </nav>
+</footer>
+
+</body>
+</html>
