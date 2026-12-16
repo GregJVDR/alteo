@@ -115,6 +115,7 @@ quandVisible(couches, () => {
 const section = $("#coloris"), scene = $("#scene");
 const tels = [...scene.children], noms = $$("input[name=coloris]");
 let actif = 0;
+let apresColoris = () => {}; // branché plus bas sur le lien de commande
 
 function choisirColoris(i) {
   actif = (i + tels.length) % tels.length;
@@ -130,6 +131,7 @@ function choisirColoris(i) {
     im.style.pointerEvents = a > 2 ? "none" : "auto";
     im.setAttribute("aria-hidden", a > 0);
   });
+  apresColoris();
 }
 noms.forEach((n, i) => n.addEventListener("change", () => choisirColoris(i)));
 choisirColoris(Math.max(0, noms.findIndex((n) => n.checked)));
@@ -189,7 +191,34 @@ function montrerModele(annoncer) {
     if (annoncer) $("#annonce").textContent = `${nom}, ${b.dataset.prix} euros. ${taxe}. Performance ${b.dataset.perf}, autonomie ${b.dataset.auto}.`;
     roulerPrix(Number(b.dataset.prix));
   }
+  majCommande();
 }
+
+/* 4 bis. Commande par mail : le mail reprend le modèle, son prix et le coloris choisis */
+const CONTACT = "alteo.contact25@gmail.com";
+const commander = $("#commander"), resColoris = $("#res-coloris");
+
+function majCommande() {
+  const b = modeles.find((m) => m.getAttribute("aria-pressed") === "true");
+  if (!b) return;
+  const nom = b.firstElementChild.textContent;
+  const coloris = noms[actif].nextElementSibling.textContent;
+  const prixMail = b.dataset.zone === "europe"
+    ? `${b.dataset.prix} € TTC`
+    : `${b.dataset.prix} € (prix indicatif, les taxes dépendent du pays)`;
+  resColoris.textContent = coloris;
+  const objet = `Commande ${nom}, coloris ${coloris}`;
+  const corps = [
+    "Bonjour,", "",
+    "Je souhaite commander ce smartphone Altéo :",
+    `- Modèle : ${nom}`, `- Coloris : ${coloris}`, `- Prix : ${prixMail}`, "",
+    "Mes coordonnées pour la livraison :", "- Nom et prénom :", "- Adresse :", "- Téléphone :", "",
+    "Aucun paiement n’est demandé sur le site : j’attends votre réponse pour finaliser la commande.", "",
+    "Merci,",
+  ].join("\r\n");
+  commander.href = `mailto:${CONTACT}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+}
+apresColoris = majCommande;
 $$("input[name=zone], input[name=besoin]").forEach((i) => i.addEventListener("change", () => montrerModele(true)));
 const resultat = $(".resultat");
 modeles.forEach((b) => b.addEventListener("click", () => {

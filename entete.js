@@ -17,3 +17,8 @@
   entete.addEventListener("focusin", () => entete.classList.remove("cache"));
   suivre();
 }
+
+// Application installable : le service worker garde le site disponible hors connexion
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
