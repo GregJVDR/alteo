@@ -1,7 +1,7 @@
 // Service worker Altéo : le site reste consultable hors connexion.
 // Les chemins sont relatifs à ce fichier, le site fonctionne donc aussi sous /alteo/.
 // Changer VERSION à chaque mise en ligne qui modifie un fichier de la liste.
-const VERSION = "alteo-v3";
+const VERSION = "alteo-v4";
 const FICHIERS = [
   "./",
   "index.html",
